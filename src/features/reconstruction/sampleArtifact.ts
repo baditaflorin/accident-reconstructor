@@ -1,10 +1,10 @@
 import type { Artifact } from "../../api/client";
 
 export const sampleArtifact: Artifact = {
-  caseId: "sample-case",
-  caseName: "Sample two-camera intersection case",
+  caseId: "example",
+  caseName: "Example: two cameras at an intersection",
   version: "0.1.0",
-  commit: "sample",
+  commit: "example",
   createdAt: new Date("2026-05-08T00:00:00Z").toISOString(),
   coordinateFrame: "local_enu_meters",
   uploads: [
@@ -72,7 +72,7 @@ export const sampleArtifact: Artifact = {
     ],
   },
   quality: {
-    mode: "sample-artifact",
+    mode: "example",
     inputVideos: 2,
     coordinateFrame: "local_enu_meters",
     toolchain: [
@@ -81,8 +81,8 @@ export const sampleArtifact: Artifact = {
       { name: "gdalinfo", status: "available" },
       { name: "ollama", status: "optional" },
     ],
-    warnings: ["Sample data for UI demonstration only."],
+    warnings: ["Example with invented numbers, not a real accident."],
   },
   reportMarkdown:
-    "# Accident Reconstruction Report\n\nSample two-camera case with sparse road points, camera poses, speed range, and reconstruction warnings.",
+    "# Example\n\nInvented numbers, not a real accident. Two cameras at an intersection, one car, 48 m in 6.2 s: 27.9 km/h.",
 };

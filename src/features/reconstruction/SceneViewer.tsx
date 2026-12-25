@@ -142,10 +142,9 @@ export default function SceneViewer({ artifact }: Props) {
       <div className="viewer-shell">
         <div className="canvas-empty">
           <div>
-            <h2>Drop videos or load the sample case</h2>
+            <h2>Nothing is open yet</h2>
             <p>
-              The reconstruction scene will appear here with camera paths,
-              sparse points, and vehicle track playback.
+              Open the example to see a car, its path and two cameras in 3D.
             </p>
           </div>
         </div>

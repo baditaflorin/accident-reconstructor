@@ -2,7 +2,9 @@
 
 The GitHub Pages frontend collects no analytics in v1.
 
-User-selected videos are not uploaded until the user presses Run. When Run is pressed, videos are sent to the configured backend URL shown in the UI.
+The page contacts no server until the user types an address and presses Connect. The address is remembered, so the next visit asks that server again.
+
+User-selected videos are not uploaded until the user presses Run. When Run is pressed, videos are sent to the server address shown in the UI.
 
 Browser storage:
 

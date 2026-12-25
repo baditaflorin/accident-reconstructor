@@ -8,6 +8,10 @@ Backend image:
 
 ghcr.io/baditaflorin/accident-reconstructor:latest
 
+The server in this version does not measure what a video shows: see "What Works Today" in the main README.
+
+The image cannot be downloaded without signing in (checked 2026-12-25). Build it first, from the repository root, with `make docker-build`, and leave out the `docker compose pull` steps below. To try the server on your own computer without Docker, run `go run ./cmd/server` and use the address `http://localhost:8080`.
+
 ## Server Prerequisites
 
 - Docker Engine with Compose.

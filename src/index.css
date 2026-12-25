@@ -129,25 +129,40 @@ button:disabled {
 
 .main-panel {
   min-width: 0;
-  display: grid;
-  grid-template-rows: minmax(360px, 1fr) auto;
-  gap: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .viewer-shell {
+  flex: 1;
   min-height: 360px;
   position: relative;
   overflow: hidden;
   background: #0e171b;
 }
 
+/* Out of the flow: in it, the canvas made the panel taller, the panel made the
+   canvas taller, and on a sharp screen it grew until the picture was black. */
 .viewer-shell canvas {
-  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.result-note {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  background: #fff1d2;
+  color: #4d3500;
+  font-size: 13px;
+  line-height: 1.45;
 }
 
 .evidence-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid #d5dad2;
   background: #ffffff;
 }
@@ -192,6 +207,14 @@ button:disabled {
   font-weight: 800;
 }
 
+.section a {
+  color: #2364aa;
+}
+
+.section p {
+  margin-bottom: 12px;
+}
+
 .section p,
 .hint,
 .small {
@@ -215,7 +238,7 @@ button:disabled {
 
 .input {
   width: 100%;
-  min-height: 42px;
+  min-height: 44px;
   border: 1px solid #cbd3ca;
   border-radius: 6px;
   padding: 9px 11px;
@@ -314,7 +337,7 @@ button:disabled {
 }
 
 .btn {
-  min-height: 38px;
+  min-height: 44px;
   min-width: 38px;
   display: inline-flex;
   align-items: center;

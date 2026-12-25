@@ -15,7 +15,8 @@ test("loads the Pages app and renders a sample 3D reconstruction", async ({
     "https://github.com/baditaflorin/accident-reconstructor",
   );
 
-  await page.getByRole("button", { name: "Load Sample" }).click();
-  await expect(page.getByText("27.9 km/h")).toBeVisible();
+  await page.getByRole("button", { name: "Open the example" }).click();
+  await expect(page.getByText("27.9 km/h", { exact: true })).toBeVisible();
+  await expect(page.getByText(/not a real accident/i).first()).toBeVisible();
   await expect(page.locator("canvas")).toBeVisible();
 });

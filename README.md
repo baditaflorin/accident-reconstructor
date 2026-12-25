@@ -16,9 +16,13 @@ Support:
 
 https://www.paypal.com/paypalme/florinbadita
 
-Browser-first vehicle accident reconstruction with 3D scene visualization, speed estimates, and evidence-ready reports.
+A 3D viewer for crash scenes, with a Go API for dashcam and phone videos. Not finished: it cannot measure a video yet.
 
-Accident Reconstructor lets a user drop dashcam and bystander phone videos into a static GitHub Pages app, submit them to a Dockerized Go reconstruction API, and inspect sparse 3D scene geometry, camera poses, vehicle tracks, speed ranges, toolchain warnings, and exportable evidence artifacts. It is a citizen-accessible decision-support tool, not a legal certification or fault assignment engine.
+## What Works Today
+
+- On the live site, without a server: an invented example in 3D, and saving it as a JSON file. The page contacts no server until you type an address and press Connect.
+- With your own server: sending videos, following the job, and seeing and saving its result.
+- Not yet: measuring. The server reads the length of a video, not its picture. The track, the points, the cameras and the speed in a result are placeholders, made in `internal/reconstruction/estimate.go` from that length and the reference you type. This is so even when COLMAP is installed. Do not use such a result as evidence.
 
 ![Accident Reconstructor screenshot](docs/screenshot.png)
 
@@ -42,7 +46,7 @@ The API defaults to:
 
 http://localhost:8080
 
-The frontend API URL can be changed directly in the Runtime API field.
+Type this address into "Address of your server" on the page and press Connect.
 
 ## Architecture
 

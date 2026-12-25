@@ -6,8 +6,8 @@ export type CaseSummary = components["schemas"]["CaseSummary"];
 export type ToolStatus = components["schemas"]["ToolStatus"];
 
 const API_STORAGE_KEY = "accident-reconstructor:api-base";
-const DEFAULT_API_BASE =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+// Empty: the public page has no server, so it asks none until the visitor names one.
+const DEFAULT_API_BASE = import.meta.env.VITE_API_BASE_URL || "";
 
 export class ApiError extends Error {
   code: string;

@@ -13,15 +13,17 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key)),
-        ),
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          // Other apps on this address keep their own caches.
+          .filter(
+            (key) =>
+              key.startsWith("accident-reconstructor-") && key !== CACHE_NAME,
+          )
+          .map((key) => caches.delete(key)),
       ),
+    ),
   );
 });
 
